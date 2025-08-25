@@ -109,6 +109,19 @@
 
     footer.site { margin: 40px 0 60px; text-align: center; color: var(--muted); }
     .ig { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--border); padding: 8px 12px; border-radius: 999px; background: #fff; }
+      /* --- Mobile fixes: stack header rows + make categories horizontally scrollable, hide duplicate filters --- */
+    @media (max-width: 760px) {
+      header .container { flex-wrap: wrap; gap: 10px; }
+      header .brand { order: 1; }
+      header .actions { order: 2; width: 100%; justify-content: space-between; }
+      header nav { order: 3; width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; padding: 6px 0; gap: 8px; }
+      header nav::-webkit-scrollbar { display: none; }
+      header nav { scrollbar-width: none; }
+      header nav button { flex: 0 0 auto; white-space: nowrap; }
+      .search input { width: 100%; }
+      #filters { display: none; }
+    }
+
   </style>
 </head>
 <body>
