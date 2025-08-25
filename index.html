@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Knots n Pearls — Handmade Charms</title>
+  <meta name="description" content="Handmade charms for bags, phones, wallets and more." />
+  <meta property="og:title" content="Knots n Pearls — Handmade Charms" />
+  <meta property="og:description" content="Handmade charms for bags, phones, wallets and more." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://your-domain.example/" />
+  <meta property="og:image" content="/assets/og-image.jpg" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🧵</text></svg>">
+  <style>
+    :root {
+      --bg: #fafafa;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --brand: #6d28d9; /* purple */
+      --brand-2: #ec4899; /* pink */
+      --border: #e5e7eb;
+      --success: #10b981;
+      --shadow: 0 10px 30px rgba(0,0,0,0.08);
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Inter, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji"; color: var(--text); background: radial-gradient(1200px 800px at 10% -10%, rgba(109,40,217,0.08), transparent 40%), radial-gradient(1200px 800px at 110% 10%, rgba(236,72,153,0.08), transparent 40%), var(--bg); }
+    a { color: inherit; text-decoration: none; }
+    header {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: saturate(180%) blur(8px);
+      background: linear-gradient(90deg, rgba(255,255,255,0.85), rgba(255,255,255,0.85));
+      border-bottom: 1px solid var(--border);
+    }
+    .container { max-width: 1200px; margin: 0 auto; padding: 12px 20px; }
+    .flex { display: flex; align-items: center; }
+    .between { justify-content: space-between; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: .2px; }
+    .logo {
+      width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center;
+      background: conic-gradient(from 30deg, var(--brand), var(--brand-2)); color: #fff; font-weight: 900;
+      box-shadow: var(--shadow);
+    }
+    nav { display: flex; gap: 10px; flex-wrap: wrap; }
+    nav button { border: 1px solid var(--border); background: #fff; padding: 8px 12px; border-radius: 999px; cursor: pointer; font-weight: 600; }
+    nav button.active { border-color: transparent; background: linear-gradient(90deg, var(--brand), var(--brand-2)); color: #fff; }
+    .actions { display: flex; gap: 10px; align-items: center; }
+    .search { position: relative; }
+    .search input { width: min(56vw, 360px); padding: 10px 12px 10px 36px; border: 1px solid var(--border); border-radius: 999px; background: #fff; }
+    .search svg { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); opacity: .6; }
+    .cart-btn { position: relative; border: 1px solid var(--border); background: #fff; padding: 10px 12px; border-radius: 999px; font-weight: 700; cursor: pointer; }
+    .badge { position: absolute; top: -6px; right: -6px; background: var(--brand); color: #fff; border-radius: 999px; font-size: 12px; padding: 2px 7px; }
+
+    .hero { padding: 32px 20px; }
+    .hero-card { background: linear-gradient(135deg, rgba(109,40,217,.08), rgba(236,72,153,.08)); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 28px; display: grid; grid-template-columns: 1.2fr .8fr; gap: 20px; align-items: center; }
+    .hero h1 { margin: 0; font-size: clamp(24px, 4vw, 38px); line-height: 1.1; }
+    .hero p { color: var(--muted); margin: 8px 0 0; }
+    .hero .img { aspect-ratio: 1/1; border-radius: 18px; background: linear-gradient(120deg, #fff, #faf5ff); border: 1px solid var(--border); box-shadow: var(--shadow); display: grid; place-items: center; font-size: 52px; }
+    @media (max-width: 900px) { .hero-card { grid-template-columns: 1fr; } }
+
+    .filters { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0 18px; }
+
+    .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    @media (max-width: 1100px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 800px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 520px) { .grid { grid-template-columns: 1fr; } }
+
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; box-shadow: var(--shadow); overflow: hidden; display: flex; flex-direction: column; }
+    .card .image { position: relative; overflow: hidden; aspect-ratio: 1; }
+    .card img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .3s ease; }
+    .card:hover img { transform: scale(1.03); }
+    .card .body { padding: 12px; display: grid; gap: 6px; }
+    .title { font-weight: 700; }
+    .muted { color: var(--muted); font-size: 14px; }
+    .price { font-weight: 800; }
+    .pill { display: inline-block; border: 1px solid var(--border); border-radius: 999px; padding: 3px 8px; font-size: 12px; color: var(--muted); }
+    .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; border: none; padding: 10px 12px; border-radius: 999px; font-weight: 700; }
+    .btn-primary { background: linear-gradient(90deg, var(--brand), var(--brand-2)); color: #fff; }
+    .btn-outline { background: #fff; border: 1px solid var(--border); }
+
+    /* Drawer */
+    .drawer { position: fixed; inset: 0; display: grid; grid-template-columns: 1fr min(480px, 90vw); visibility: hidden; }
+    .drawer.open { visibility: visible; }
+    .backdrop { background: rgba(0,0,0,.28); }
+    .panel { background: #fff; height: 100%; transform: translateX(100%); transition: transform .25s ease; display: flex; flex-direction: column; }
+    .drawer.open .panel { transform: translateX(0); box-shadow: var(--shadow); }
+    .panel header { position: sticky; inset: 0 0 auto 0; background: #fff; border-bottom: 1px solid var(--border); padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; }
+    .panel main { padding: 14px 16px; overflow: auto; display: grid; gap: 10px; }
+    .panel footer { padding: 14px 16px; border-top: 1px solid var(--border); display: grid; gap: 10px; }
+    .cart-item { display: grid; grid-template-columns: 64px 1fr auto; gap: 10px; align-items: center; border: 1px solid var(--border); border-radius: 12px; padding: 8px; }
+    .qty { display: inline-flex; align-items: center; border: 1px solid var(--border); border-radius: 999px; overflow: hidden; }
+    .qty button { padding: 4px 8px; background: #fff; border: none; cursor: pointer; }
+    .qty input { width: 40px; text-align: center; border: none; padding: 6px; }
+    .totals { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; }
+    .form { display: grid; gap: 10px; }
+    .form label { font-size: 13px; color: var(--muted); }
+    .form input, .form textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 12px; }
+
+    /* Modal */
+    .modal { position: fixed; inset: 0; display: grid; place-items: center; visibility: hidden; }
+    .modal.open { visibility: visible; }
+    .modal .sheet { width: min(860px, 94vw); background: #fff; border: 1px solid var(--border); border-radius: 18px; box-shadow: var(--shadow); overflow: hidden; display: grid; grid-template-columns: 1fr 1.2fr; }
+    .modal .media { background: #fff; }
+    .modal .media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .modal .content { padding: 18px; display: grid; gap: 12px; }
+    @media (max-width: 900px) { .modal .sheet { grid-template-columns: 1fr; } }
+
+    footer.site { margin: 40px 0 60px; text-align: center; color: var(--muted); }
+    .ig { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--border); padding: 8px 12px; border-radius: 999px; background: #fff; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container flex between">
+      <a class="brand" href="#">
+        <div class="logo">KP</div>
+        <div>
+          <div style="font-size:18px; line-height:1;">Knots n Pearls</div>
+          <div class="muted" style="font-size:12px;">Handmade charms & accessories</div>
+        </div>
+      </a>
+      <nav id="categoryNav" aria-label="Categories"></nav>
+      <div class="actions">
+        <div class="search" role="search">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/></svg>
+          <input id="searchInput" type="search" placeholder="Search charms..." aria-label="Search" />
+        </div>
+        <button id="cartButton" class="cart-btn" aria-haspopup="dialog" aria-controls="cartDrawer" aria-expanded="false">Cart <span id="cartCount" class="badge">0</span></button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero container">
+    <div class="hero-card">
+      <div>
+        <h1>Handmade charms that spark joy ✨</h1>
+        <p>Bag charms, phone straps, wallets & keychains — lovingly crafted. Add your favourites to cart and place your order via WhatsApp. No online payment required.</p>
+        <div class="filters" id="filters"></div>
+      </div>
+      <div class="img" aria-hidden="true">🧵💖</div>
+    </div>
+  </section>
+
+  <main class="container" id="app" aria-live="polite">
+    <div id="productGrid" class="grid" aria-label="Product list"></div>
+  </main>
+
+  <!-- CART DRAWER -->
+  <aside id="cartDrawer" class="drawer" role="dialog" aria-modal="true" aria-label="Shopping cart">
+    <div class="backdrop" onclick="Cart.close()"></div>
+    <div class="panel">
+      <header>
+        <strong>Your cart</strong>
+        <button class="btn btn-outline" onclick="Cart.close()">Close</button>
+      </header>
+      <main id="cartItems"></main>
+      <footer>
+        <div class="totals">
+          <div class="muted">Subtotal</div>
+          <div id="cartSubtotal" class="price">₹0</div>
+        </div>
+        <form class="form" id="orderForm" onsubmit="return false;">
+          <div class="row" style="gap:10px;">
+            <div style="flex:1;">
+              <label for="name">Your Name</label>
+              <input id="name" placeholder="e.g. Ananya" />
+            </div>
+            <div style="flex:1;">
+              <label for="phone">Phone (with country code)</label>
+              <input id="phone" placeholder="e.g. +91 98765 43210" />
+            </div>
+          </div>
+          <div class="row" style="gap:10px;">
+            <div style="flex:1;">
+              <label for="city">City</label>
+              <input id="city" placeholder="e.g. Kolkata" />
+            </div>
+            <div style="flex:1;">
+              <label for="instagram">Instagram (optional)</label>
+              <input id="instagram" placeholder="@yourhandle" />
+            </div>
+          </div>
+          <div>
+            <label for="notes">Notes (customisation, colours, etc.)</label>
+            <textarea id="notes" rows="2" placeholder="Tell us if you'd like a name charm, colour theme, etc."></textarea>
+          </div>
+        </form>
+        <button class="btn btn-primary" onclick="Cart.orderViaWhatsApp()">Order via WhatsApp</button>
+        <button class="btn btn-outline" onclick="Cart.clear()">Clear cart</button>
+      </footer>
+    </div>
+  </aside>
+
+  <!-- PRODUCT MODAL -->
+  <div id="productModal" class="modal" role="dialog" aria-modal="true" aria-label="Product details">
+    <div class="backdrop" onclick="Modal.close()"></div>
+    <div class="sheet">
+      <div class="media"><img id="modalImage" alt=""/></div>
+      <div class="content">
+        <div class="muted pill" id="modalCategory"></div>
+        <h2 id="modalTitle" style="margin:0;"></h2>
+        <div id="modalPrice" class="price"></div>
+        <p id="modalDesc" class="muted"></p>
+        <div class="row">
+          <button class="btn btn-primary" id="modalAddBtn">Add to cart</button>
+          <button class="btn btn-outline" onclick="Modal.close()">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site">
+    <a class="ig" href="https://www.instagram.com/knotsnpearlss/" target="_blank" rel="noopener">Follow us on Instagram
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor"/></svg>
+    </a>
+    <div style="margin-top:8px">© <span id="year"></span> Knots n Pearls</div>
+  </footer>
+
+  <script>
+    // ==== Basic Config (edit these) ====
+    const CONFIG = {
+      BUSINESS_NAME: 'Knots n Pearls',
+      CURRENCY: '₹',
+      WHATSAPP_NUMBER: '+919999999999', // <-- Put your WhatsApp number here, with country code. E.g. '+353871234567' (Ireland) or '+9198XXXXXXX' (India)
+      SHIPPING_NOTE: 'Shipping calculated on WhatsApp.'
+    };
+
+    // ==== Sample products (replace with your own) ====
+    /**
+     * Image tips:
+     * - Replace the image URLs with your own (e.g. /assets/phone-charm-rose.jpg)
+     * - Recommended square images (min 800x800) for a clean grid.
+     */
+    const PRODUCTS = [
+      { id: 'pc-rose', name: 'Phone Charm — Rose Blush', price: 399, category: 'Phone Charms', tags: ['phone', 'beaded', 'pink'], image: 'https://images.unsplash.com/photo-1512496015851-a90fb38ba796?q=80&w=1200&auto=format&fit=crop', description: 'Delicate pink beads with pearly accents. Fits most phones with lanyard anchor.' },
+      { id: 'bc-pearl', name: 'Bag Charm — Pearl Tassel', price: 549, category: 'Bag Charms', tags: ['bag', 'pearl', 'tassel'], image: 'https://images.unsplash.com/photo-1520975661595-6453be3f7070?q=80&w=1200&auto=format&fit=crop', description: 'Classic pearl tassel charm that elevates any tote or sling.' },
+      { id: 'kc-smile', name: 'Keychain — Smiley', price: 299, category: 'Keychains', tags: ['keychain', 'smile', 'yellow'], image: 'https://images.unsplash.com/photo-1617605789238-e8435ed60d94?q=80&w=1200&auto=format&fit=crop', description: 'A happy little keychain to brighten your day.' },
+      { id: 'pc-ocean', name: 'Phone Charm — Ocean Breeze', price: 429, category: 'Phone Charms', tags: ['phone', 'blue', 'beaded'], image: 'https://images.unsplash.com/photo-1460353581641-37baddab0fa2?q=80&w=1200&auto=format&fit=crop', description: 'Sea-blue beads with shells for a beachy vibe.' },
+      { id: 'bc-name', name: 'Custom Name Charm', price: 599, category: 'Custom', tags: ['custom', 'name'], image: 'https://images.unsplash.com/photo-1592878904946-b3cd5c7f9e7d?q=80&w=1200&auto=format&fit=crop', description: 'Add your name or initials. Mention details in Notes while ordering.' },
+      { id: 'wl-min', name: 'Wristlet — Minimal Pearl', price: 499, category: 'Wristlets', tags: ['wristlet', 'pearl', 'bracelet'], image: 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce428?q=80&w=1200&auto=format&fit=crop', description: 'Minimal wristlet with glossy pearls and sturdy clasp.' },
+      { id: 'kc-heart', name: 'Keychain — Heart Locket', price: 349, category: 'Keychains', tags: ['keychain', 'heart'], image: 'https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?q=80&w=1200&auto=format&fit=crop', description: 'Vintage heart locket style keychain — gift ready.' },
+      { id: 'bc-charmpack', name: 'Bag Charm — Charm Pack (3 pcs)', price: 1299, category: 'Bag Charms', tags: ['bag', 'bundle'], image: 'https://images.unsplash.com/photo-1611175694985-9857294cc2f7?q=80&w=1200&auto=format&fit=crop', description: 'Best value 3-piece charm pack. Mix & match styles.' },
+    ];
+
+    // Categories — auto from products + All
+    const CATEGORIES = ['All', ...Array.from(new Set(PRODUCTS.map(p => p.category)))];
+
+    // ==== Utilities ====
+    const $ = sel => document.querySelector(sel);
+    const $$ = sel => Array.from(document.querySelectorAll(sel));
+    const money = (n) => CONFIG.CURRENCY + Number(n).toLocaleString(undefined, { maximumFractionDigits: 0 });
+
+    // ==== Render category nav & filter pills ====
+    function renderCategories() {
+      const nav = $('#categoryNav');
+      nav.innerHTML = '';
+      CATEGORIES.forEach(cat => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = cat;
+        btn.className = 'category-btn' + (cat==='All' ? ' active' : '');
+        btn.onclick = () => setCategory(cat);
+        nav.appendChild(btn);
+      });
+
+      const pills = $('#filters');
+      pills.innerHTML = '';
+      CATEGORIES.forEach(cat => {
+        const b = document.createElement('button');
+        b.className = 'btn btn-outline';
+        b.textContent = cat;
+        b.onclick = () => setCategory(cat);
+        pills.appendChild(b);
+      });
+
+      // Make the first nav button stylized like nav button
+      nav.querySelectorAll('button').forEach(b => b.classList.add('btn','btn-outline'));
+      nav.querySelector('button')?.classList.add('active');
+    }
+
+    let state = { category: 'All', query: '' };
+
+    function setCategory(cat) {
+      state.category = cat;
+      // Update active states
+      $$('#categoryNav button, #filters .btn').forEach(b => b.classList.remove('active'));
+      $$('#categoryNav button').find(b => b.textContent === cat)?.classList.add('active');
+      $$('#filters .btn').find(b => b.textContent === cat)?.classList.add('active');
+      renderProducts();
+    }
+
+    $('#searchInput').addEventListener('input', (e) => { state.query = e.target.value.toLowerCase(); renderProducts(); });
+
+    // ==== Render product grid ====
+    function renderProducts() {
+      const grid = $('#productGrid');
+      const list = PRODUCTS.filter(p => (state.category === 'All' || p.category === state.category))
+                           .filter(p => !state.query || (p.name + ' ' + p.tags.join(' ')).toLowerCase().includes(state.query));
+
+      grid.innerHTML = '';
+      if (list.length === 0) {
+        grid.innerHTML = `<p class="muted">No products found. Try a different search.</p>`;
+        return;
+      }
+
+      list.forEach(p => {
+        const card = document.createElement('article');
+        card.className = 'card';
+        card.innerHTML = `
+          <div class="image" role="img" aria-label="${p.name}">
+            <img src="${p.image}" alt="${p.name}" loading="lazy" />
+          </div>
+          <div class="body">
+            <div class="row"><span class="pill">${p.category}</span><span class="price">${money(p.price)}</span></div>
+            <div class="title">${p.name}</div>
+            <div class="muted">${p.description ?? ''}</div>
+            <div class="row">
+              <button class="btn btn-primary" aria-label="Add ${p.name} to cart" onclick="Cart.add('${p.id}')">Add to cart</button>
+              <button class="btn btn-outline" aria-label="View ${p.name}" onclick='Modal.open(${JSON.stringify(p)})'>Quick view</button>
+            </div>
+          </div>`;
+        grid.appendChild(card);
+      });
+    }
+
+    // ==== Modal logic ====
+    const Modal = {
+      open(p) {
+        $('#modalImage').src = p.image;
+        $('#modalImage').alt = p.name;
+        $('#modalCategory').textContent = p.category;
+        $('#modalTitle').textContent = p.name;
+        $('#modalPrice').textContent = money(p.price);
+        $('#modalDesc').textContent = p.description || '';
+        $('#modalAddBtn').onclick = () => { Cart.add(p.id); Modal.close(); };
+        $('#productModal').classList.add('open');
+      },
+      close() { $('#productModal').classList.remove('open'); }
+    };
+
+    // ==== Cart logic ====
+    const Cart = {
+      key: 'knp_cart_v1',
+      get() {
+        try { return JSON.parse(localStorage.getItem(this.key)) || { items: {} }; }
+        catch { return { items: {} }; }
+      },
+      set(data) { localStorage.setItem(this.key, JSON.stringify(data)); updateCartCount(); },
+      add(id) {
+        const data = this.get();
+        data.items[id] = data.items[id] || { qty: 0 };
+        data.items[id].qty += 1;
+        this.set(data);
+        this.open();
+        this.render();
+      },
+      remove(id) {
+        const data = this.get();
+        delete data.items[id];
+        this.set(data); this.render();
+      },
+      qty(id, q) {
+        const data = this.get();
+        if (!data.items[id]) return;
+        data.items[id].qty = Math.max(1, q|0);
+        this.set(data); this.render();
+      },
+      clear() { this.set({ items: {} }); this.render(); },
+      open() { $('#cartDrawer').classList.add('open'); $('#cartButton').setAttribute('aria-expanded', 'true'); },
+      close() { $('#cartDrawer').classList.remove('open'); $('#cartButton').setAttribute('aria-expanded', 'false'); },
+      render() {
+        const container = $('#cartItems');
+        const data = this.get();
+        const entries = Object.entries(data.items);
+        container.innerHTML = '';
+        if (entries.length === 0) {
+          container.innerHTML = `<p class="muted">Your cart is empty. Add something you love ✨</p>`;
+          $('#cartSubtotal').textContent = money(0);
+          return;
+        }
+        let subtotal = 0;
+        entries.forEach(([id, { qty }]) => {
+          const p = PRODUCTS.find(x => x.id === id);
+          if (!p) return; // safety
+          const line = p.price * qty;
+          subtotal += line;
+          const el = document.createElement('div');
+          el.className = 'cart-item';
+          el.innerHTML = `
+            <img src="${p.image}" alt="${p.name}" width="64" height="64" style="object-fit:cover;border-radius:8px;" />
+            <div>
+              <div class="title">${p.name}</div>
+              <div class="muted">${money(p.price)} each</div>
+              <div class="qty" aria-label="Quantity">
+                <button aria-label="Decrease" onclick="Cart.qty('${p.id}', ${qty-1})">−</button>
+                <input value="${qty}" inputmode="numeric" oninput="Cart.qty('${p.id}', this.value)" />
+                <button aria-label="Increase" onclick="Cart.qty('${p.id}', ${qty+1})">+</button>
+              </div>
+            </div>
+            <div style="display:grid; gap:8px; justify-items:end;">
+              <div class="price">${money(line)}</div>
+              <button class="btn btn-outline" onclick="Cart.remove('${p.id}')">Remove</button>
+            </div>`;
+          container.appendChild(el);
+        });
+        $('#cartSubtotal').textContent = money(subtotal);
+      },
+      orderViaWhatsApp() {
+        const data = this.get();
+        const entries = Object.entries(data.items);
+        if (entries.length === 0) { alert('Your cart is empty.'); return; }
+
+        const name = $('#name').value.trim();
+        const phone = $('#phone').value.trim();
+        const city = $('#city').value.trim();
+        const ig = $('#instagram').value.trim();
+        const notes = $('#notes').value.trim();
+
+        const lines = [];
+        lines.push(`Hello! I would like to place an order from ${CONFIG.BUSINESS_NAME}:`);
+        lines.push('');
+        let subtotal = 0;
+        entries.forEach(([id, { qty }]) => {
+          const p = PRODUCTS.find(x => x.id === id);
+          if (!p) return;
+          const line = p.price * qty;
+          subtotal += line;
+          lines.push(`• ${p.name} × ${qty} = ${CONFIG.CURRENCY}${line}`);
+        });
+        lines.push('');
+        lines.push(`Subtotal: ${CONFIG.CURRENCY}${subtotal}`);
+        lines.push(CONFIG.SHIPPING_NOTE);
+        lines.push('');
+        if (name || phone || city || ig || notes) {
+          lines.push('Customer details:');
+          if (name) lines.push(`Name: ${name}`);
+          if (phone) lines.push(`Phone: ${phone}`);
+          if (city) lines.push(`City: ${city}`);
+          if (ig) lines.push(`Instagram: ${ig}`);
+          if (notes) lines.push(`Notes: ${notes}`);
+        }
+
+        const msg = encodeURIComponent(lines.join('\n'));
+        const to = CONFIG.WHATSAPP_NUMBER.replace(/[^+\d]/g,'');
+        const url = `https://wa.me/${to}?text=${msg}`;
+        window.open(url, '_blank');
+      }
+    };
+
+    function updateCartCount() {
+      const data = Cart.get();
+      const count = Object.values(data.items).reduce((a, b) => a + (b.qty||0), 0);
+      $('#cartCount').textContent = count;
+    }
+
+    // Events
+    $('#cartButton').addEventListener('click', () => { Cart.open(); Cart.render(); });
+
+    // Init
+    renderCategories();
+    renderProducts();
+    updateCartCount();
+    $('#year').textContent = new Date().getFullYear();
+  </script>
+
+  <!-- Structured data (optional) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Store",
+    "name": "Knots n Pearls",
+    "image": ["/assets/og-image.jpg"],
+    "sameAs": ["https://www.instagram.com/knotsnpearlss/"],
+    "description": "Handmade charms for bags, phones, wallets and more.",
+    "url": "https://your-domain.example/"
+  }
+  </script>
+</body>
+</html>
